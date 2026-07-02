@@ -1,0 +1,147 @@
+[
+  {
+    "id": 1,
+    "name": "Mt. Matutum Phase 1 Camp",
+    "description": "A scenic stratovolcano standing at 2,286 meters, offering challenging hiking trails through lush forests and rewarding summit views. Popular for camping and birdwatching with diverse flora and fauna.",
+    "latitude": 6.355388,
+    "longitude": 125.069056,
+    "tags": [
+      "hiking",
+      "camping"
+    ],
+    "media": {
+      "image": "/static/images/mt_matutum.jpg"
+    }
+  },
+  {
+    "id": 2,
+    "name": "Tarsier Sanctuary",
+    "description": "A conservation area protecting the endangered Philippine tarsiers, where visitors can observe these tiny primates in their natural habitat through guided educational tours.",
+    "latitude": 6.350,
+    "longitude": 124.970,
+    "tags": [
+      "wildlife",
+      "education"
+    ],
+    "media": {
+      "image": "/static/images/tarsier.jpg"
+    }
+  },
+  {
+    "id": 3,
+    "name": "SG FARM",
+    "description": "An agritourism destination featuring organic farming activities, farm-to-table experiences, and nature trails through agricultural landscapes with mountain views.",
+    "latitude": 6.339237,
+    "longitude": 125.037098,
+    "tags": [
+      "hiking",
+      "wildlife"
+    ],
+    "media": {
+      "image": "/static/images/SG_FARM.jpg"
+    }
+  },
+  {
+    "id": 4,
+    "name": "CAMP 1103",
+    "description": "An adventure basecamp offering outdoor activities like trekking, zip-lining, and overnight camping amidst pine tree landscapes and cool mountain air.",
+    "latitude": 6.352332,
+    "longitude": 125.042670,
+    "tags": [
+      "hiking",
+      "camping"
+    ],
+    "media": {
+      "image": "/static/images/CAMP 1103.jpg"
+    }
+  },
+  {
+    "id": 5,
+    "name": "Britannika Golf Course Inc.",
+    "description": "A premier 18-hole golf resort with luxury accommodations, professional coaching facilities, and scenic fairways set against Mindanao's mountainous backdrop.",
+    "latitude": 6.380915,
+    "longitude": 124.981565,
+    "tags": [
+      "sports",
+      "hotel",
+      "education",
+      "resort"
+    ],
+    "media": {
+      "image": "/static/images/Britannika Golf Course Inc..jpg"
+    }
+  },
+  {
+    "id": 6,
+    "name": "Euphoria Flower Farm Adventure Park",
+    "description": "A colorful hillside destination featuring vast flower fields, Instagram-worthy landscapes, and outdoor activities like hiking and glamping amidst blooming gardens.",
+    "latitude": 6.341205,
+    "longitude": 125.027236,
+    "tags": [
+      "hiking",
+      "camping",
+      "park"
+    ],
+    "media": {
+      "image": "/static/images/Euphoria Flower Farm Adventure Park.jpg"
+    }
+  },
+  {
+    "id": 7,
+    "name": "TANIONGON SPRING RESORT",
+    "description": "A natural spring resort with crystal-clear pools, picnic areas, and rustic cottages nestled in a forested valley near Mt. Matutum's foothills.",
+    "latitude": 6.392143,
+    "longitude": 124.984120,
+    "tags": [
+      "wildlife",
+      "hotel",
+      "resort"
+    ],
+    "media": {
+      "image": "/static/images/TANIONGON SPRING RESORT.jpg"
+    }
+  },
+  {
+    "id": 8,
+    "name": "MAGSANGYAW LAND OF PRAISE",
+    "description": "A spiritual retreat and eco-park with prayer gardens, hiking paths to panoramic viewpoints, and camping areas surrounded by diverse wildlife.",
+    "latitude": 6.394760,
+    "longitude": 125.035448,
+    "tags": [
+      "hiking",
+      "camping",
+      "wildlife"
+    ],
+    "media": {
+      "image": "/static/images/MAGSANGYAW LAND OF PRAISE.jpg"
+    }
+  },
+  {
+    "id": 9,
+    "name": "SHELLROCK GARDEN RESORT",
+    "description": "A tranquil garden resort featuring unique shell-inspired architecture, swimming pools, and tropical landscapes ideal for weddings and family getaways.",
+    "latitude": 6.386539,
+    "longitude": 124.953754,
+    "tags": [
+      "hotel",
+      "resort"
+    ],
+    "media": {
+      "image": "/static/images/SHELLROCK GARDEN RESORT.jpg"
+    }
+  },
+  {
+    "id": 10,
+    "name": "RIVER RANCH RESORT",
+    "description": "A riverside leisure complex offering water slides, fishing spots, and native-style accommodations along the banks of a refreshing mountain river.",
+    "latitude": 6.386792,
+    "longitude": 124.909787,
+    "tags": [
+      "hotel",
+      "resort"
+    ],
+    "media": {
+      "image": "/static/images/RIVER RANCH RESORT.jpg"
+    }
+  }
+]
