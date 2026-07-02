@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emergency Info & Tourism Laws - Tupi Tourism</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --primary: #3498db;
+      --primary-dark: #2980b9;
+      --danger: #e74c3c;
+      --danger-dark: #c0392b;
+      --success: #2ecc71;
+      --text: #2d3e50;
+      --text-light: #7f8c8d;
+      --light: #ecf0f1;
+      --white: #ffffff;
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      --border-radius: 12px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    
+    body {
+      background: url('/static/images/BG.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: var(--text);
+      line-height: 1.6;
+      position: relative;
+      min-height: 100vh;
+    }
+    
+    body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.94);
+      z-index: -1;
+    }
+    
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+    
+    /* Header Styles */
+    .page-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--danger);
+      border-radius: 2px;
+    }
+    
+    /* Back Button */
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+      text-decoration: none;
+      background: var(--light);
+      color: var(--primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: var(--border-radius);
+      font-weight: 500;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    
+    .back-btn:hover {
+      background: var(--white);
+      transform: translateY(-2px);
+    }
+    
+    /* Section Styles */
+    .section {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      padding: 1.8rem;
+      margin-bottom: 2rem;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--primary);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    /* Contact List */
+    .contact-list {
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .contact-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--light);
+      padding: 1.2rem;
+      border-radius: var(--border-radius);
+      transition: var(--transition);
+    }
+    
+    .contact-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+    }
+    
+    .contact-name {
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    
+    .contact-number {
+      font-weight: 500;
+      color: var(--danger);
+    }
+    
+    /* Laws Section */
+    .laws-content {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    
+    .laws-content p {
+      margin-bottom: 1rem;
+    }
+    
+    .laws-highlight {
+      background: rgba(46, 204, 113, 0.1);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      border-left: 4px solid var(--success);
+      margin: 1.5rem 0;
+    }
+    
+    /* Emergency Button */
+    .emergency-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      background-color: var(--danger);
+      color: var(--white);
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: var(--border-radius);
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+      margin: 2rem auto;
+      width: 100%;
+      max-width: 300px;
+    }
+    
+    .emergency-btn:hover {
+      background-color: var(--danger-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(231, 76, 60, 0.4);
+    }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .container {
+        padding: 1.5rem;
+      }
+      
+      .page-title {
+        font-size: 2rem;
+      }
+      
+      .section {
+        padding: 1.5rem;
+      }
+      
+      .contact-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-btn">
+      <i class="fas fa-arrow-left"></i> Back to Home
+    </a>
+    
+    <header class="page-header">
+      <h1 class="page-title">
+        <i class="fas fa-exclamation-triangle"></i> Emergency Info & Tourism Laws
+      </h1>
+    </header>
+    
+    <section class="section">
+      <h2 class="section-title">
+        <i class="fas fa-phone-alt"></i> Emergency Contacts
+      </h2>
+      
+      <div class="contact-list">
+        <div class="contact-item">
+          <span class="contact-name">
+            <i class="fas fa-shield-alt"></i> Police
+          </span>
+          <span class="contact-number">123-4567</span>
+        </div>
+        
+        <div class="contact-item">
+          <span class="contact-name">
+            <i class="fas fa-fire-extinguisher"></i> Fire Department
+          </span>
+          <span class="contact-number">987-6543</span>
+        </div>
+        
+        <div class="contact-item">
+          <span class="contact-name">
+            <i class="fas fa-hospital"></i> Hospital
+          </span>
+          <span class="contact-number">111-2222</span>
+        </div>
+        
+        <div class="contact-item">
+          <span class="contact-name">
+            <i class="fas fa-hands-helping"></i> Disaster Response
+          </span>
+          <span class="contact-number">444-5555</span>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section">
+      <h2 class="section-title">
+        <i class="fas fa-gavel"></i> Tourism Laws & Regulations
+      </h2>
+      
+      <div class="laws-content">
+        <p>To ensure the safety of all visitors and the preservation of Tupi's natural beauty, please adhere to the following regulations:</p>
+        
+        <div class="laws-highlight">
+          <i class="fas fa-lightbulb"></i> Always respect protected areas and follow designated trails to minimize environmental impact.
+        </div>
+        
+        <p><strong>Environmental Protection:</strong> Littering is strictly prohibited. Please dispose of waste properly in designated bins or take it with you.</p>
+        
+        <p><strong>Wildlife Interaction:</strong> Do not feed, touch, or disturb wildlife. Maintain a safe distance at all times.</p>
+        
+        <p><strong>Cultural Respect:</strong> Be mindful of local customs and traditions when visiting cultural sites or interacting with communities.</p>
+        
+        <p><strong>Permits:</strong> Some areas may require special permits. Check with local authorities before visiting restricted zones.</p>
+      </div>
+    </section>
+    
+    <div style="text-align: center;">
+      <a href="tel:444-5555" class="emergency-btn">
+        <i class="fas fa-phone"></i> Emergency Call
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Add animation to contact items
+    document.addEventListener('DOMContentLoaded', function() {
+      const contactItems = document.querySelectorAll('.contact-item');
+      
+      contactItems.forEach((item, index) => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+          item.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+          item.style.opacity = '1';
+          item.style.transform = 'translateY(0)';
+        }, 100 * index);
+      });
+    });
+  </script>
+</body>
+</html>

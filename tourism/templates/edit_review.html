@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Edit Review - Tupi Tourism</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+        /* Friendly, Approachable Design */
+        body {
+            background: url('/static/images/BG.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Inter', sans-serif;
+            color: #444;
+            padding: 30px 20px;
+            font-size: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            box-sizing: border-box;
+        }
+
+        h2 {
+            color: #2a7ae2;
+            font-weight: 600;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .form-container {
+            background: #fff;
+            padding: 30px 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 25px rgba(42, 122, 226, 0.15);
+            max-width: 520px;
+            width: 100%;
+            transition: box-shadow 0.3s ease;
+        }
+        .form-container:hover {
+            box-shadow: 0 15px 35px rgba(42, 122, 226, 0.3);
+        }
+
+        form textarea,
+        form select,
+        form input {
+            width: 100%;
+            padding: 14px 16px;
+            margin-top: 12px;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            border-radius: 12px;
+            border: 1.8px solid #cbd5e1;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.05);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+        }
+
+        form textarea::placeholder {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        form textarea:focus,
+        form select:focus,
+        form input:focus {
+            border-color: #2a7ae2;
+            box-shadow: 0 0 8px rgba(42, 122, 226, 0.3);
+            outline: none;
+        }
+
+        select {
+            cursor: pointer;
+            appearance: none;
+            background: url("data:image/svg+xml;charset=US-ASCII,%3Csvg width='10' height='7' viewBox='0 0 10 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 6L9 1' stroke='%23777' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 16px center/12px 8px;
+            padding-right: 44px;
+            background-color: #fff;
+        }
+
+        form button {
+            width: 100%;
+            background-color: #2a7ae2;
+            color: #fff;
+            padding: 16px 0;
+            font-size: 1.25rem;
+            border: none;
+            border-radius: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 6px 12px rgba(42, 122, 226, 0.3);
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        form button:hover {
+            background-color: #235bbb;
+            box-shadow: 0 8px 16px rgba(35, 91, 187, 0.5);
+        }
+        form button:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(42, 122, 226, 0.6);
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px 25px;
+            }
+            h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit Your Review</h2>
+    <div class="form-container">
+        <form action="/reviews/edit/{{ review['id'] }}" method="POST">
+            <textarea
+                name="comment"
+                rows="6"
+                placeholder="Write your review here..."
+                required
+            >{{ review['comment'] }}</textarea>
+            <select name="rating" required>
+                <option value="5" {% if review['rating'] == 5 %} selected {% endif %}>5</option>
+                <option value="4" {% if review['rating'] == 4 %} selected {% endif %}>4</option>
+                <option value="3" {% if review['rating'] == 3 %} selected {% endif %}>3</option>
+                <option value="2" {% if review['rating'] == 2 %} selected {% endif %}>2</option>
+                <option value="1" {% if review['rating'] == 1 %} selected {% endif %}>1</option>
+            </select>
+            <button type="submit">Update Review</button>
+        </form>
+    </div>
+</body>
+</html>
