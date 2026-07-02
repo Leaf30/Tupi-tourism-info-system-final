@@ -1,13 +1,27 @@
 import logging
 import os
+import secrets
 import json
 
 from flask import Flask, render_template, request, redirect, abort
 
 app = Flask(__name__)
 
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY') or secrets.token_hex(32)
+
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# Security headers applied to every response
+# ---------------------------------------------------------------------------
+@app.after_request
+def set_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+    return response
 
 # Load destination data
 _data_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'destinations.json')
@@ -24,6 +38,9 @@ except json.JSONDecodeError as e:
 # Store reviews in memory for demo purposes
 reviews_data = []
 review_id_counter = 1  # Counter to create unique IDs for reviews
+
+MAX_USERNAME_LEN = 100
+MAX_COMMENT_LEN = 2000
 
 @app.route('/')
 def index():
@@ -42,7 +59,7 @@ def recommend():
     category = ''
     filtered = []
     if request.method == 'POST':
-        category = request.form.get('category', '').lower()
+        category = request.form.get('category', '').strip().lower()
         filtered = [d for d in destinations if category in d['tags']]
     return render_template('recommend.html', filtered=filtered, category=category)
 
@@ -51,9 +68,12 @@ def submit_review():
     global review_id_counter
 
     try:
-        dest_id = int(request.form['dest_id'])
-    except (KeyError, ValueError):
+        dest_id = int(request.form.get('dest_id', ''))
+    except (ValueError, TypeError):
         abort(400)
+
+    if not any(d['id'] == dest_id for d in destinations):
+        abort(404)
 
     username = request.form.get('username', '').strip()
     comment = request.form.get('comment', '').strip()
@@ -61,16 +81,16 @@ def submit_review():
     if not username or not comment:
         abort(400)
 
+    username = username[:MAX_USERNAME_LEN]
+    comment = comment[:MAX_COMMENT_LEN]
+
     try:
-        rating = int(request.form['rating'])
-    except (KeyError, ValueError):
+        rating = int(request.form.get('rating', ''))
+    except (ValueError, TypeError):
         abort(400)
 
     if rating < 1 or rating > 5:
         abort(400)
-
-    if not any(d['id'] == dest_id for d in destinations):
-        abort(404)
 
     review = {
         'id': review_id_counter,
@@ -95,10 +115,11 @@ def edit_review(review_id):
         comment = request.form.get('comment', '').strip()
         if not comment:
             abort(400)
+        comment = comment[:MAX_COMMENT_LEN]
 
         try:
-            rating = int(request.form['rating'])
-        except (KeyError, ValueError):
+            rating = int(request.form.get('rating', ''))
+        except (ValueError, TypeError):
             abort(400)
 
         if rating < 1 or rating > 5:
@@ -140,4 +161,4 @@ def internal_error(e):
                            message="Something went wrong on our end. Please try again later."), 500
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=False)
